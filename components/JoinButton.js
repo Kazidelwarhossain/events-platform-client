@@ -1,12 +1,12 @@
 "use client";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { authClient } from "../lib/auth-client";
 
 export default function JoinButton({ eventId }) {
   const router = useRouter();
-
-  // অস্থায়ী: Auth যোগ করলে আসল ইউজার আসবে
-  const user = null;
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
 
   const handleJoin = async () => {
     if (!user) {
