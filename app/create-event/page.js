@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import PrivateRoute from "../../components/PrivateRoute";
 import { authClient } from "../../lib/auth-client";
-
+import { apiFetch } from "../../lib/api";
 const types = ["Cleanup", "Plantation", "Donation", "Winter Clothes", "Food Drive", "Health Camp"];
 
 export default function CreateEventPage() {
@@ -38,11 +38,10 @@ export default function CreateEventPage() {
 
     setLoading(true);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/events`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
+      const res = await apiFetch("/events", {
+  method: "POST",
+  body: JSON.stringify(body),
+});
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Failed to create event");
 

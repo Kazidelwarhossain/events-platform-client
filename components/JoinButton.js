@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { authClient } from "../lib/auth-client";
-
+import { apiFetch } from "../lib/api";
 export default function JoinButton({ eventId }) {
   const router = useRouter();
   const { data: session } = authClient.useSession();
@@ -15,11 +15,10 @@ export default function JoinButton({ eventId }) {
       return;
     }
 
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/join`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ eventId, userEmail: user.email }),
-    });
+    const res = await apiFetch("/join", {
+  method: "POST",
+  body: JSON.stringify({ eventId }),
+});
     const data = await res.json();
 
     if (res.ok) toast.success("You joined this event!");
